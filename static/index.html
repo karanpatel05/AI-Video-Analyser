@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paste a YouTube link to get a summary, the key moments and answers to your questions.">
+  <meta name="theme-color" content="#241338">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Video Analyser</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23241338'/><g fill='%23ffb27d'><rect x='6' y='12' width='4' height='8' rx='2'/><rect x='14' y='6' width='4' height='20' rx='2'/><rect x='22' y='10' width='4' height='12' rx='2'/></g></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="name" href="#/">Video Analyser</a>
+    <a class="code" href="https://github.com/karanpatel05/AI-Video-Analyser">Code on GitHub</a>
+    <form class="link-form small" id="header-form" hidden>
+      <input name="url" aria-label="YouTube link" placeholder="Paste a YouTube link" autocomplete="off" required>
+      <button>Analyse</button>
+    </form>
+  </header>
+  <p class="notice" id="notice" role="alert" hidden></p>
+
+  <main id="home" hidden>
+    <div class="intro">
+      <h1 tabindex="-1">Skip to the part that matters</h1>
+      <div>
+        <p>Paste a YouTube link to get a summary, the key moments and answers to your questions. Click any of them to jump to that second of the video.</p>
+        <form class="link-form" id="home-form">
+          <input name="url" aria-label="YouTube link" placeholder="youtube.com/watch?v=" autocomplete="off" required>
+          <button>Analyse</button>
+        </form>
+      </div>
+    </div>
+    <div class="wave"><canvas id="home-wave" aria-hidden="true"></canvas></div>
+    <section id="examples" hidden>
+      <h2>Or open one that’s ready</h2>
+      <div class="examples" id="example-list"></div>
+    </section>
+  </main>
+
+  <main id="progress" hidden>
+    <div class="progress-head">
+      <div>
+        <h1 id="progress-title" tabindex="-1" aria-live="polite"></h1>
+        <p id="progress-detail"></p>
+      </div>
+      <img id="progress-thumb" alt="">
+    </div>
+    <div class="wave"><canvas id="progress-wave" aria-hidden="true"></canvas></div>
+    <div id="working">
+      <p class="caption"><time id="progress-time"></time><span id="progress-line"></span></p>
+      <ol class="steps" id="steps">
+        <li><b>Get the audio</b><span>from YouTube</span></li>
+        <li><b>Transcribe</b><span>word by word</span></li>
+        <li><b>Summarise</b><span>with Claude</span></li>
+        <li><b>Find key moments</b><span>facts, tasks, questions</span></li>
+        <li><b>Get ready for questions</b><span>so you can ask anything</span></li>
+      </ol>
+      <p class="foot"><span>Longer videos take several minutes. You can come back to this page later.</span><button id="cancel">Cancel</button></p>
+    </div>
+    <div class="failure" id="failure" role="alert" hidden>
+      <div><h2 id="failure-heading"></h2><p id="failure-advice"></p></div>
+      <div class="actions"><button id="retry">Try again</button><a href="#/">Use another link</a></div>
+    </div>
+  </main>
+
+  <main id="results" hidden>
+    <div class="top">
+      <div>
+        <h1 id="title" tabindex="-1"></h1>
+        <p id="blurb"></p>
+      </div>
+      <div class="player" id="player">
+        <button id="play" aria-label="Play video"><img id="thumb" alt=""><span aria-hidden="true"></span></button>
+      </div>
+    </div>
+    <div class="wave clickable" id="wave" role="slider" tabindex="0" aria-label="Position in the video" aria-valuemin="0"><canvas id="result-wave"></canvas></div>
+    <p class="caption"><time id="caption-time"></time><span id="caption-line"></span></p>
+    <ul class="key" id="key"></ul>
+    <div class="columns">
+      <div>
+        <section><h2>Moments worth jumping to</h2><div id="moments"></div></section>
+        <section class="summary"><h2>The full summary</h2><div id="sections"></div></section>
+        <details class="transcript"><summary>Read the transcript</summary><p id="translated" hidden>Translated to English from the original speech.</p><div id="lines"></div></details>
+      </div>
+      <section class="ask">
+        <h2>Ask this video</h2>
+        <div id="answers" aria-live="polite"></div>
+        <div class="suggestions" id="suggestions"></div>
+        <form id="ask-form">
+          <input name="question" aria-label="Your question" placeholder="Ask a question" maxlength="300" autocomplete="off" required>
+          <button>Ask</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <noscript><p class="notice">This app needs JavaScript to run.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>

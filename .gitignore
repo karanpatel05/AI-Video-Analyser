@@ -1,0 +1,11 @@
+# secrets
+.env
+
+# environment and caches
+.venv/
+__pycache__/
+.DS_Store
+
+# generated while running
+downloads/
+vector_db/

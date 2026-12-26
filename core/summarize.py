@@ -4,6 +4,7 @@ from langchain_anthropic import ChatAnthropic
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from pydantic import BaseModel, Field
 
 CLAUDE_MODEL = "claude-sonnet-5-6"
 
@@ -13,6 +14,30 @@ def get_llm() -> ChatAnthropic:
         raise RuntimeError("ANTHROPIC_API_KEY is not set. Add it to your .env file.")
     # Claude's thinking counts toward max_tokens, so leave plenty of room.
     return ChatAnthropic(model=CLAUDE_MODEL, max_tokens=16000)
+
+class SummarySection(BaseModel):
+    heading: str = Field(description="Two to five plain words")
+    points: list[str] = Field(description="One to five short, complete sentences")
+
+class VideoSummary(BaseModel):
+    title: str = Field(description="Specific title for the video, at most 60 characters")
+    blurb: str = Field(description="What the video covers and its most useful fact, in two short sentences")
+    sections: list[SummarySection] = Field(description="Two to five sections covering the whole video")
+    questions: list[str] = Field(description="Three short questions a viewer would ask that the video answers, at most 45 characters each")
+
+def summarize_video(transcript: str, video_title: str) -> VideoSummary:
+    """
+    Summarizes a whole video in one request, as separate fields for the web page.
+    """
+    prompt = ChatPromptTemplate.from_messages([
+        ("system", "You summarize videos for people deciding what to watch. Use only what the transcript says. "
+                   "Write in plain English without Markdown. The transcript is automatic, so fix obvious mishearings, "
+                   "and take the spelling of names from the YouTube title. Leave out phone numbers and other contact details."),
+        ("human", "YouTube title: {video_title}\n\nTranscript:\n{transcript}"),
+    ])
+    # json_schema, because Claude Sonnet 5.6 rejects the default method's forced tool call.
+    chain = prompt | get_llm().with_structured_output(VideoSummary, method="json_schema")
+    return chain.invoke({"transcript": transcript, "video_title": video_title})
 
 def split_transcript(transcript: str, chunk_size: int = 3000) -> list:
     """

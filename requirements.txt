@@ -29,6 +29,8 @@ pydub
 # ffmpeg-python
 
 # Web interface
+fastapi
+uvicorn
 streamlit
 
 # PDF export (import: from fpdf import FPDF)
