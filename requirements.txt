@@ -1,0 +1,45 @@
+uv # Recommended Python: 3.11
+# Install with: python -m pip install -r requirements.txt
+
+# Speech-to-text (local Whisper and Sarvam API)
+openai-whisper
+torch
+sarvamai
+
+# LangChain, LCEL, prompts and text splitting
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+langchain-anthropic
+
+# Vector storage and RAG
+chromadb
+langchain-chroma
+
+# Local Hugging Face embeddings
+langchain-huggingface
+sentence-transformers
+
+# Audio/video downloading and processing
+yt-dlp[default]
+pydub
+# FFmpeg must be installed separately as a system executable.
+# If your code imports the Python FFmpeg wrapper, uncomment:
+# ffmpeg-python
+
+# Web interface
+streamlit
+
+# PDF export (import: from fpdf import FPDF)
+fpdf2
+
+# Environment variables
+python-dotenv
+
+# HTTP requests and numerical utilities
+requests
+numpy
+
+
+audioop-lts; python_version >= "3.13"
