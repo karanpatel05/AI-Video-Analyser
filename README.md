@@ -46,11 +46,10 @@ uv venv
 uv pip install -r requirements.txt
 ```
 
-Create a file called `.env` in the project folder:
+Copy the example settings file, then add your Claude API key to `.env`:
 
-```
-ANTHROPIC_API_KEY=your-key-here
-WHISPER_MODEL=small
+```bash
+cp .env.example .env
 ```
 
 Start the app, then open <http://127.0.0.1:8000>:
